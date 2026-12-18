@@ -1,0 +1,45 @@
+# Astro Disha
+
+> Astro Disha is an astrology and spiritual store from India. It sells handmade gem trees, beaded bracelets, drop earrings, seven chakra stone boxes and herbal smudge sticks, and shows a daily horoscope by moon sign (rashi).
+
+Site: https://arham993.github.io/houdini_astro/
+Currency: Indian rupees (INR). Prices on the site are sample prices for now.
+
+## Chakra boxes
+
+- [Seven chakra stone box, engraved lid](https://arham993.github.io/houdini_astro/#p-chakra-box-engraved): A square wooden keepsake box. The lid is engraved with the seven chakra symbols around a central Om, inside a scrolled floral border. Lift it off and seven polished oval stones sit in their own cut-outs, each marked with its chakra symbol in gold.
+- [Seven chakra stone box, meditation lid](https://arham993.github.io/houdini_astro/#p-chakra-box-meditation): The same seven chakra stones, in a box with a raised, layered lid. A seated figure in meditation has the chakra points marked down the spine, framed by carved scrollwork panels on each side.
+
+## Gem trees
+
+- [Golden gem tree](https://arham993.github.io/houdini_astro/#p-gem-tree-gold): A handmade gem tree with warm golden yellow stone chips. Tiny polished stone chips are wired one by one onto twisted brown branches, then set on a round wooden base topped with more chips. It stands neatly on a desk, shelf or altar.
+- [Rose gem tree](https://arham993.github.io/houdini_astro/#p-gem-tree-rose): A handmade gem tree with soft rose pink stone chips. Tiny polished stone chips are wired one by one onto twisted brown branches, then set on a round wooden base topped with more chips. It stands neatly on a desk, shelf or altar.
+- [Clear crystal gem tree](https://arham993.github.io/houdini_astro/#p-gem-tree-clear): A handmade gem tree with clear and milky white stone chips. Tiny polished stone chips are wired one by one onto twisted brown branches, then set on a round wooden base topped with more chips. It stands neatly on a desk, shelf or altar.
+- [Green gem tree](https://arham993.github.io/houdini_astro/#p-gem-tree-green): A handmade gem tree with deep green stone chips. Tiny polished stone chips are wired one by one onto twisted brown branches, then set on a round wooden base topped with more chips. It stands neatly on a desk, shelf or altar.
+
+## Bracelets
+
+- [Red bead bracelet with angel charm](https://arham993.github.io/houdini_astro/#p-bracelet-red-angel): Round, polished deep red beads with a silver Buddha head bead. A little silver-winged angel charm hangs from it, with a red bead for its body.
+- [Purple and clear bead bracelet](https://arham993.github.io/houdini_astro/#p-bracelet-purple-clear): Faceted purple beads set between clear and milky white round beads, for a light, bright look that goes with everyday wear.
+- [Green and clear bead bracelet](https://arham993.github.io/houdini_astro/#p-bracelet-green-clear): Soft green round beads alternating with clear faceted beads. Fresh and simple, easy to wear alone or stacked.
+- [White bead bracelet with angel charm](https://arham993.github.io/houdini_astro/#p-bracelet-white-angel): White beads with soft grey veins, a silver Buddha head bead and a silver-winged angel charm.
+- [Rudraksha and clear bead bracelet](https://arham993.github.io/houdini_astro/#p-bracelet-rudraksha): Natural rudraksha beads spaced with clear round beads, a classic mix for daily prayer and meditation.
+- [Pink bead bracelet](https://arham993.github.io/houdini_astro/#p-bracelet-pink): Round pink beads with natural brown patterns, each one a little different from the next.
+- [Blue double strand bracelet](https://arham993.github.io/houdini_astro/#p-bracelet-blue): Two strands of deep blue beads with light streaks running through them. Wear both together for a fuller look.
+
+## Cleansing
+
+- [Hand-tied herbal smudge stick](https://arham993.github.io/houdini_astro/#p-herbal-smudge-stick): A thick bundle of dried herbs, tied by hand with white cotton thread. It fits comfortably in one hand and smoulders slowly with a soft, earthy smoke.
+
+## Gift sets
+
+- [Chakra box and smudge stick set](https://arham993.github.io/houdini_astro/#p-chakra-smudge-set): Our engraved seven chakra stone box together with a hand-tied herbal smudge stick. A thoughtful gift for a housewarming, a new start or someone who is beginning a meditation practice.
+
+## Earrings
+
+- [Red bead drop earrings](https://arham993.github.io/houdini_astro/#p-earrings-red-drop): Light drop earrings with two round, polished deep red beads hanging from silver hooks. They match our red bead bracelet with angel charm.
+
+## Pages
+
+- [Home](https://arham993.github.io/houdini_astro/): daily horoscope, product sliders by type, services, favourites, photo gallery, live sessions, FAQ
+- [Shop](https://arham993.github.io/houdini_astro/#shop): every product with type filters and sorting
