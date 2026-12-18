@@ -241,7 +241,7 @@ select{font:inherit;font-size:16px;color:var(--h);background:var(--card);border:
 .slides img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start}
 .gnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,165,74,.6);background:rgba(4,32,26,.7);color:#f2e6c2;font-size:20px}
 .gnav.l{left:12px}.gnav.r{right:12px}
-.thumbs{display:flex;gap:10px;overflow-x:auto;padding:12px 0 4px}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}.thumbs::-webkit-scrollbar{display:none}
 .thumbs button{flex:0 0 76px;border:2px solid transparent;border-radius:4px;padding:0;overflow:hidden;background:none}
 .thumbs button.on{border-color:var(--gold)}
 .thumbs img{width:76px;height:76px;object-fit:cover}
@@ -262,8 +262,8 @@ select{font:inherit;font-size:16px;color:var(--h);background:var(--card);border:
 /* drawer */
 .scrim{position:fixed;inset:0;background:rgba(2,14,10,.55);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
 .scrim.open{opacity:1;pointer-events:auto}
-aside.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:60;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;box-shadow:-20px 0 40px rgba(0,0,0,.25)}
-aside.drawer.open{transform:none}
+aside.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:60;transform:translateX(100%);transition:transform .3s,visibility 0s .3s;display:flex;flex-direction:column;box-shadow:none;visibility:hidden}
+aside.drawer.open{transform:none;visibility:visible;box-shadow:-20px 0 40px rgba(0,0,0,.25);transition:transform .3s}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:var(--g8);color:var(--gold2)}
 .dh h2{font-size:24px;color:var(--gold2)}
 .x{background:none;border:1px solid rgba(201,165,74,.5);color:#f2e6c2;width:44px;height:44px;border-radius:4px;font-size:20px}
@@ -763,7 +763,7 @@ $('#sort').addEventListener('change',drawShop);
 let pq=1;
 const drawProduct=p=>{
   pq=1;
-  const rel=P.filter(x=>x.id!==p.id);
+  const rel=[...P.filter(x=>x.id!==p.id&&x.cat===p.cat),...P.filter(x=>x.id!==p.id&&x.cat!==p.cat)].slice(0,4);
   $('#product').innerHTML=`<div class="wrap"><p class="crumb"><button data-go="home">Home</button> / <button data-go="shop">Shop</button> / ${p.name}</p>
   <div class="pd"><div class="gal"><div class="slides" id="slides">${p.imgs.map((n,i)=>`<img src="${img(n)}" alt="${p.name}, photo ${i+1} of ${p.imgs.length}" ${i?'loading="lazy"':''}>`).join('')}</div>
    <button class="gnav l" id="gp" aria-label="Previous photo">‹</button><button class="gnav r" id="gn" aria-label="Next photo">›</button>
