@@ -54,8 +54,9 @@ header{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,var(--
 .logo svg{width:46px;height:46px}
 .logo b{display:block;font:500 22px/1 var(--serif);letter-spacing:.18em;color:#efe1b5}
 .logo small{display:block;font:10px/1 var(--serif);letter-spacing:.22em;color:#bfae7a;margin-top:6px;text-transform:uppercase}
-.links{display:flex;gap:2px;flex:1;flex-wrap:wrap;justify-content:center}
-.links button{background:none;border:0;color:#dbe4dc;font-size:14.5px;padding:10px 9px;border-bottom:2px solid transparent;min-height:44px}
+.links{display:flex;gap:0;flex:1;flex-wrap:nowrap;justify-content:center;min-width:0}
+header .wrap{max-width:1400px}
+.links button{background:none;border:0;color:#dbe4dc;font-size:14.5px;padding:10px 8px;white-space:nowrap;border-bottom:2px solid transparent;min-height:44px}
 .links button:hover{color:var(--gold2)}
 .links button.on{color:#fff;border-bottom-color:var(--gold)}
 .acts{display:flex;gap:10px;flex:none}
@@ -67,7 +68,8 @@ header{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,var(--
 #cartBtn .count{background:#04201a;color:#e7cf8b}
 .count{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--gold);color:#1d1606;font-size:12px;font-weight:700;padding:0 5px}
 .menu{display:none;background:none;border:1px solid rgba(201,165,74,.6);color:#f0e6c8;border-radius:4px;min-height:44px;padding:0 14px}
-@media(max-width:1100px){.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--g9);flex-direction:column;padding:8px 24px 16px;border-bottom:1px solid rgba(201,165,74,.25)}.links.open{display:flex}.links button{text-align:left}.menu{display:block}.nav{justify-content:space-between}}
+@media(max-width:1380px){.nav{gap:14px}.links button{font-size:13.5px;padding:10px 6px}.logo b{font-size:20px;letter-spacing:.14em}.acts .btn{padding:8px 12px}}
+@media(max-width:1240px){.links{display:none;flex-wrap:wrap;position:absolute;left:0;right:0;top:100%;background:var(--g9);flex-direction:column;padding:8px 24px 16px;border-bottom:1px solid rgba(201,165,74,.25)}.links.open{display:flex}.links button{text-align:left}.menu{display:block}.nav{justify-content:space-between}}
 @media(max-width:520px){.logo b{font-size:17px;letter-spacing:.12em}.logo small{display:none}.acts .chat{display:none}}
 
 /* hero */
