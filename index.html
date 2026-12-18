@@ -60,6 +60,11 @@ header{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,var(--
 .links button.on{color:#fff;border-bottom-color:var(--gold)}
 .acts{display:flex;gap:10px;flex:none}
 .acts .btn{border-color:rgba(201,165,74,.7);color:#f0e6c8;padding:8px 16px;font-weight:500}
+.acts .btn.chat{background:rgba(255,255,255,.08)}
+.acts .btn.chat:hover{background:rgba(201,165,74,.18)}
+#cartBtn{background:linear-gradient(180deg,#dcc274,#b18d36);border-color:#c9a54a;color:#1d1606;font-weight:600}
+#cartBtn:hover{filter:brightness(1.06)}
+#cartBtn .count{background:#04201a;color:#e7cf8b}
 .count{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--gold);color:#1d1606;font-size:12px;font-weight:700;padding:0 5px}
 .menu{display:none;background:none;border:1px solid rgba(201,165,74,.6);color:#f0e6c8;border-radius:4px;min-height:44px;padding:0 14px}
 @media(max-width:1100px){.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--g9);flex-direction:column;padding:8px 24px 16px;border-bottom:1px solid rgba(201,165,74,.25)}.links.open{display:flex}.links button{text-align:left}.menu{display:block}.nav{justify-content:space-between}}
