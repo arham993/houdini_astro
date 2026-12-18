@@ -575,6 +575,7 @@ aside.drawer.open{transform:none}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+const HOME_TITLE=document.title;
 {
 const P=[
  {id:'chakra-box-engraved',cat:'Chakra boxes',badge:'Bestseller',name:'Seven chakra stone box, engraved lid',sub:'Seven stones, Om and chakra lid',price:1499,mrp:1899,
@@ -796,7 +797,7 @@ const show=()=>{
   if(h==='shop')v='shop';else if(h.startsWith('p-')&&byId(h.slice(2))){v='product';drawProduct(byId(h.slice(2)))}
   ['home','shop','product'].forEach(x=>$('#'+x).hidden=x!==v);
   $$('.links button').forEach(b=>b.classList.toggle('on',(b.dataset.go==='shop'&&v!=='home')||(b.dataset.go==='home'&&v==='home')));
-  if(v==='product')document.title=byId(h.slice(2)).name+' · Astro Disha';else document.title=v==='shop'?'Shop · Astro Disha':'Astro Disha';
+  if(v==='product')document.title=byId(h.slice(2)).name+' · Astro Disha';else document.title=v==='shop'?'Shop · Astro Disha':HOME_TITLE;
 };
 const nav=h=>{if(location.hash.slice(1)===h)show();else location.hash=h;window.scrollTo(0,0)};
 addEventListener('hashchange',()=>{show();if(!location.hash.slice(1).startsWith('p-')&&location.hash.slice(1)!=='shop')return;window.scrollTo(0,0)});
