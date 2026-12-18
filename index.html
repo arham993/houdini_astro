@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astro Disha</title>
+<meta name="claude:search" content="A preview storefront for Astro Disha, an astrology and crystal shop in deep emerald green and gold. Visitors read a daily horoscope by moon sign, browse chakra stone boxes and a herbal smudge stick, open product pages with photo galleries and add items to a working cart. Styled like a premium Indian spiritual wellness store with serif headings, ivory sections and gold buttons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--g9:#04201a;--g8:#06301f;--g7:#0a3f2c;--g6:#0f5139;
+--gold:#c9a54a;--gold2:#e7cf8b;--goldd:#9c7a2c;
+--bg:#fbf8ef;--band:#f1eedb;--card:#fffff7;
+--line:#e6dfc6;--h:#0d3a25;--ink:#3b4740;--mute:#6b766f;
+--ok:#1d7a46;
+--serif:"Playfair Display",Georgia,"Times New Roman",serif;--sans:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;color:var(--h);line-height:1.1}
+h2{font-size:clamp(30px,4vw,44px)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--goldd);margin:0 0 12px}
+.lead{margin:10px 0 0;max-width:62ch}
+.rule{display:flex;align-items:center;gap:0;margin:18px 0 32px;width:96px}
+.rule::before{content:"";width:8px;height:8px;background:var(--gold);transform:rotate(45deg);flex:none}
+.rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--gold),transparent)}
+section{padding:72px 0}
+.band{background:var(--band)}
+.dark{background:radial-gradient(120% 140% at 30% 0%,var(--g6),var(--g8) 55%,var(--g9));color:#d9e4da}
+.dark h1,.dark h2,.dark h3{color:var(--gold2)}
+.dark .eyebrow{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 22px;border-radius:4px;border:1px solid transparent;font-weight:600;font-size:15px;text-decoration:none;transition:filter .2s,background .2s}
+.btn-gold{background:linear-gradient(180deg,#dcc274,#b18d36);color:#1d1606;box-shadow:0 4px 14px rgba(120,90,20,.25)}
+.btn-gold:hover{filter:brightness(1.07)}
+.btn-line{border-color:var(--gold);color:var(--h);background:transparent}
+.btn-line:hover{background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.dark .btn-line{color:#f3ead0}
+.center{text-align:center;margin-top:36px}
+
+/* top */
+.ann{background:var(--g8);color:#e5dcbd;text-align:center;font:13px/1.4 var(--serif);letter-spacing:.06em;padding:9px 16px;border-bottom:1px solid rgba(201,165,74,.2)}
+header{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,var(--g9),#052a1d);border-bottom:1px solid rgba(201,165,74,.25)}
+.nav{display:flex;align-items:center;gap:20px;min-height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#f1e6c4;flex:none;background:none;border:0;padding:0}
+.logo svg{width:46px;height:46px}
+.logo b{display:block;font:500 22px/1 var(--serif);letter-spacing:.18em;color:#efe1b5}
+.logo small{display:block;font:10px/1 var(--serif);letter-spacing:.22em;color:#bfae7a;margin-top:6px;text-transform:uppercase}
+.links{display:flex;gap:2px;flex:1;flex-wrap:wrap;justify-content:center}
+.links button{background:none;border:0;color:#dbe4dc;font-size:14.5px;padding:10px 9px;border-bottom:2px solid transparent;min-height:44px}
+.links button:hover{color:var(--gold2)}
+.links button.on{color:#fff;border-bottom-color:var(--gold)}
+.acts{display:flex;gap:10px;flex:none}
+.acts .btn{border-color:rgba(201,165,74,.7);color:#f0e6c8;padding:8px 16px;font-weight:500}
+.count{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--gold);color:#1d1606;font-size:12px;font-weight:700;padding:0 5px}
+.menu{display:none;background:none;border:1px solid rgba(201,165,74,.6);color:#f0e6c8;border-radius:4px;min-height:44px;padding:0 14px}
+@media(max-width:1100px){.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--g9);flex-direction:column;padding:8px 24px 16px;border-bottom:1px solid rgba(201,165,74,.25)}.links.open{display:flex}.links button{text-align:left}.menu{display:block}.nav{justify-content:space-between}}
+@media(max-width:520px){.logo b{font-size:17px;letter-spacing:.12em}.logo small{display:none}.acts .chat{display:none}}
+
+/* hero */
+.hero{padding:72px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,66px);line-height:1.06;color:#f2e2ad;background:linear-gradient(180deg,#f6e7b8,#c9a54a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.lead{color:#d5ded6;font-size:17.5px;margin:22px 0 28px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 24px;margin:28px 0 0;padding:0;list-style:none;font-size:14.5px;color:#cbd6cc}
+.ticks li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--gold);transform:rotate(45deg);margin-right:10px}
+.emblem{position:relative;aspect-ratio:4/4.6;border:1px solid rgba(201,165,74,.55);padding:14px;background:radial-gradient(70% 60% at 50% 35%,#1c6b4d,#0a3a29 60%,#06261b);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.emblem .in{border:1px solid rgba(201,165,74,.45);height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.emblem svg{width:82%;max-width:380px}
+.emblem .nm{font:500 clamp(24px,3.4vw,40px)/1 var(--serif);letter-spacing:.2em;color:var(--gold2);margin-top:18px}
+.emblem .tg{font:12px var(--serif);letter-spacing:.3em;color:#c8b57c;margin-top:14px;text-transform:uppercase}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.emblem{max-width:440px;margin:0 auto;width:100%}}
+
+/* horoscope */
+.rashis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.rashi{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 6px;text-align:center;min-height:76px}
+.rashi i{display:block;font-style:normal;font-size:11px;color:var(--goldd)}
+.rashi b{display:block;font:500 17px/1.2 var(--serif);color:var(--h);margin:2px 0}
+.rashi span{font-size:11.5px;color:var(--mute)}
+.rashi.on{background:var(--g7);border-color:var(--g7)}
+.rashi.on b{color:#f2e6c2}.rashi.on span{color:#c2cfc4}.rashi.on i{color:var(--gold2)}
+@media(max-width:760px){.rashis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:440px){.rashis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reading{margin-top:22px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:4px;padding:26px 28px}
+.reading h3{font-size:30px}
+.reading .rl{font-size:13px;color:var(--mute);margin-top:2px}
+.reading p.q{font:400 clamp(19px,2.2vw,23px)/1.4 var(--serif);color:var(--h);margin:16px 0 20px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 48px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--mute)}
+.facts b{display:block;color:var(--h);font-size:14.5px;font-weight:600;margin-top:2px}
+
+/* tiles */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ptile{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;text-align:left;padding:0;display:block;width:100%}
+.ptile img{aspect-ratio:1;object-fit:cover;width:100%;transition:transform .5s}
+.ptile:hover img{transform:scale(1.04)}
+.ptile .pc{display:block;overflow:hidden;background:var(--g8)}
+.ptile span.cap{display:block;padding:12px 14px;font:500 16px/1.3 var(--serif);color:var(--h)}
+.ptile span.cap small{display:block;font:13px var(--sans);color:var(--mute);margin-top:2px}
+
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.svc button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;text-align:left;min-height:150px;transition:border-color .2s,transform .2s}
+.svc button:hover{border-color:var(--gold);transform:translateY(-2px)}
+.orb{display:block;width:26px;height:26px;border-radius:50%;margin-bottom:14px;box-shadow:inset -4px -5px 8px rgba(0,0,0,.35),inset 3px 3px 6px rgba(255,255,255,.45),0 3px 8px rgba(0,0,0,.2)}
+.svc b{display:block;font:500 19px/1.2 var(--serif);color:var(--h)}
+.svc small{display:block;font-size:13px;color:var(--mute);margin:6px 0 10px}
+.svc em{font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--goldd)}
+
+/* product cards */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px}
+#favGrid{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:1000px){#favGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){#favGrid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(30,40,20,.06)}
+.card .media{position:relative;display:block;background:var(--g8);border:0;padding:0;overflow:hidden}
+.card .media img{aspect-ratio:1;object-fit:cover;width:100%;transition:transform .5s}
+.card:hover .media img{transform:scale(1.04)}
+.badge{position:absolute;top:12px;left:12px;background:#e5cc82;color:#2a2108;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:2px}
+.card .body{padding:18px;display:flex;flex-direction:column;flex:1}
+.card .cat{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--goldd)}
+.card h3{font-size:22px;margin:6px 0 4px}
+.card h3 button{background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit}
+.card .sub{font-size:14px;color:var(--mute)}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.price b{font-size:21px;color:var(--h);font-weight:600}
+.price s{font-size:14px;color:var(--mute)}
+.price em{font-style:normal;font-size:14px;font-weight:600;color:var(--ok)}
+.card .btn{margin-top:auto;width:100%}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+
+/* chakras */
+.chakras{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.chakras{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:480px){.chakras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chakras button{background:rgba(255,255,255,.04);border:1px solid rgba(201,165,74,.28);border-radius:6px;padding:18px 14px;text-align:left;color:#d8e2d9;transition:background .2s}
+.chakras button:hover,.chakras button.on{background:rgba(201,165,74,.12);border-color:var(--gold)}
+.chakras .orb{width:34px;height:34px}
+.chakras b{display:block;font:500 19px var(--serif);color:var(--gold2)}
+.chakras i{display:block;font-style:normal;font-size:12px;color:#a9b8ac}
+.chakras small{display:block;font-size:13px;margin-top:6px}
+.cnote{margin-top:22px;border:1px solid rgba(201,165,74,.35);border-radius:6px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.cnote p{margin:0;max-width:70ch}
+
+/* sessions */
+.sess{display:grid;gap:14px}
+.sess>div{display:flex;align-items:center;gap:18px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--g7);border-radius:4px;padding:14px 18px}
+.date{flex:none;width:58px;height:58px;background:var(--g7);color:#f2e6c2;border-radius:3px;display:grid;place-items:center;text-align:center;line-height:1}
+.date b{font:600 24px var(--serif);display:block}.date small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.sess .t{flex:1}
+.sess .t b{display:block;font:500 19px/1.25 var(--serif);color:var(--h)}
+.sess .t small{color:var(--mute);font-size:13.5px}
+.sess .btn{flex:none;padding:8px 16px;font-size:14px}
+@media(max-width:560px){.sess>div{flex-wrap:wrap}.sess .btn{width:100%}}
+
+/* steps + faq */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.steps li{display:flex;gap:16px}
+.steps{counter-reset:st}.steps li{counter-increment:st}.steps li::before{content:counter(st);flex:none;width:34px;height:34px;display:grid;place-items:center;background:var(--g7);color:var(--gold2);font:600 15px var(--serif);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);margin-top:0}
+.steps b{display:block;font:500 20px var(--serif);color:var(--h)}
+.steps span{font-size:14.5px;color:var(--mute)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:18px 0;font-weight:600;color:var(--h);min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--goldd);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 18px;font-size:15px}
+
+.cta{text-align:center;padding:80px 0}
+.cta p{margin:12px auto 26px;max-width:52ch}
+
+footer{background:linear-gradient(180deg,var(--g8),var(--g9));color:#c4d0c6;padding:64px 0 32px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:40px}
+@media(max-width:720px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+footer h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 14px;font-weight:600}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer ul button{background:none;border:0;padding:4px 0;color:#d4ded5;text-align:left}
+footer ul button:hover{color:var(--gold2)}
+.disc{border-top:1px solid rgba(201,165,74,.2);margin-top:40px;padding-top:20px;font-size:13px;color:#a6b4a9}
+.disc p{margin:0 0 6px}
+
+/* shop view */
+.phead{padding:56px 0 40px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:40px;font-size:14px;color:var(--h)}
+.chips button.on{background:var(--g7);border-color:var(--g7);color:#f2e6c2}
+select{font:inherit;font-size:16px;color:var(--h);background:var(--card);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:0 12px}
+
+/* product view */
+.crumb{font-size:13.5px;color:var(--mute);padding:28px 0 0}
+.crumb button{background:none;border:0;padding:0;color:var(--goldd);text-decoration:underline;text-underline-offset:3px}
+.pd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;padding:24px 0 64px}
+@media(max-width:860px){.pd{grid-template-columns:1fr}}
+.gal{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:6px;background:var(--g8);scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,165,74,.6);background:rgba(4,32,26,.7);color:#f2e6c2;font-size:20px}
+.gnav.l{left:12px}.gnav.r{right:12px}
+.thumbs{display:flex;gap:10px;overflow-x:auto;padding:12px 0 4px}
+.thumbs button{flex:0 0 76px;border:2px solid transparent;border-radius:4px;padding:0;overflow:hidden;background:none}
+.thumbs button.on{border-color:var(--gold)}
+.thumbs img{width:76px;height:76px;object-fit:cover}
+.info h1{font-size:clamp(30px,3.6vw,42px)}
+.info .sub{color:var(--mute);margin-top:8px}
+.info .price b{font-size:28px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+.qty button{width:44px;height:44px;border:0;background:none;font-size:20px;color:var(--h)}
+.qty span{min-width:32px;text-align:center;font-weight:600;color:var(--h)}
+.buy{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:4px 0 22px}
+.buy .btn-gold{flex:1;min-width:180px}
+.info p.desc{font-size:16.5px}
+.info ul{padding-left:20px;margin:6px 0 0}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0;font-size:13px;color:var(--mute);text-align:center}
+.perks div{border:1px solid var(--line);border-radius:4px;padding:10px 6px;background:var(--card)}
+.perks b{display:block;color:var(--h);font-size:14px}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(2,14,10,.55);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+aside.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:60;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;box-shadow:-20px 0 40px rgba(0,0,0,.25)}
+aside.drawer.open{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:var(--g8);color:var(--gold2)}
+.dh h2{font-size:24px;color:var(--gold2)}
+.x{background:none;border:1px solid rgba(201,165,74,.5);color:#f2e6c2;width:44px;height:44px;border-radius:4px;font-size:20px}
+.items{flex:1;overflow-y:auto;padding:8px 20px}
+.it{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.it img{width:72px;height:72px;object-fit:cover;border-radius:4px}
+.it b{display:block;font:500 16px/1.25 var(--serif);color:var(--h)}
+.it .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
+.it .qty button{width:36px;height:36px}
+.rm{background:none;border:0;color:var(--mute);font-size:13px;text-decoration:underline;padding:6px 0}
+.df{padding:18px 20px;border-top:1px solid var(--line);background:var(--card)}
+.ship{font-size:13.5px;margin:0 0 10px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--goldd),var(--gold2))}
+.tot{display:flex;justify-content:space-between;font-weight:600;color:var(--h);font-size:18px;margin-bottom:12px}
+.df .btn{width:100%}
+.empty{text-align:center;padding:48px 10px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--g7);color:#f2e6c2;border:1px solid var(--gold);padding:12px 18px;border-radius:6px;z-index:70;opacity:0;pointer-events:none;transition:.3s;max-width:calc(100% - 32px);font-size:14.5px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.crow{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.crow .ctl{display:flex;gap:8px;align-items:center}
+.carr{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:var(--card);color:var(--h);font-size:20px;line-height:1;display:grid;place-items:center}
+.carr:disabled{opacity:.35;cursor:default}
+.ctrack{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 60px)/4);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.ctrack>*{scroll-snap-align:start}
+@media(max-width:1000px){.ctrack{grid-auto-columns:calc((100% - 40px)/3)}}
+@media(max-width:720px){.ctrack{grid-auto-columns:calc((100% - 20px)/1.6)}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="ann">Free shipping above ₹999 · Hand-checked stones · Pooja, readings and shop in one place</div>
+<header>
+  <div class="wrap nav">
+    <button class="logo" data-go="home" aria-label="Astro Disha home">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#0d4a35" stroke="#c9a54a" stroke-width="1.4"/><circle cx="24" cy="24" r="18" fill="none" stroke="#c9a54a" stroke-width=".6" stroke-dasharray="1 2"/><rect x="14" y="14" width="20" height="20" fill="none" stroke="#e7cf8b" stroke-width="1.1"/><path d="M14 14L34 34M34 14L14 34M24 14L34 24 24 34 14 24Z" fill="none" stroke="#e7cf8b" stroke-width=".9"/></svg>
+      <span><b>ASTRO DISHA</b><small>Stars · Stones · Guidance</small></span>
+    </button>
+    <nav class="links" id="links" aria-label="Main">
+      <button data-go="home" class="on">Home</button>
+      <button data-sec="horoscope">Horoscope</button>
+      <button data-soon="Numerology">Numerology</button>
+      <button data-soon="Astrology">Astrology</button>
+      <button data-sec="live">Live sessions</button>
+      <button data-soon="Book a pandit">Book a pandit</button>
+      <button data-go="shop">Shop</button>
+      <button data-soon="Matchmaking">Matchmaking</button>
+      <button data-sec="services">Services</button>
+    </nav>
+    <div class="acts">
+      <button class="btn chat" data-soon="Chat">Chat</button>
+      <button class="btn" id="cartBtn" aria-label="Open cart">Cart <span class="count" id="count">0</span></button>
+      <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero dark">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Vedic · KP · Numerology · Crystals</p>
+        <h1>Guidance from the stars. Stones to carry it.</h1>
+        <p class="lead">Honest readings from experienced astrologers, poojas by trusted pandits, and crystals chosen for how they look and feel in the hand.</p>
+        <div class="ctas">
+          <button class="btn btn-gold" data-sec="horoscope">Today’s horoscope</button>
+          <button class="btn btn-line" data-soon="Consultation booking">Book a consultation</button>
+        </div>
+        <ul class="ticks"><li>Live sessions</li><li>Pandit at home or online</li><li>Chat with our team</li></ul>
+      </div>
+      <div class="emblem"><div class="in">
+        <svg viewBox="0 0 300 300" aria-label="Kundli chart emblem">
+          <g fill="none" stroke="#c9a54a">
+            <circle cx="150" cy="150" r="140" stroke-width="1.6"/>
+            <circle cx="150" cy="150" r="128" stroke-width=".8" stroke-dasharray="2 5"/>
+            <circle cx="150" cy="150" r="116" stroke-width="1"/>
+          </g>
+          <g id="petals" fill="none" stroke="#c9a54a" stroke-width=".9"></g>
+          <g fill="none" stroke="#e7cf8b" stroke-width="1.6">
+            <rect x="78" y="78" width="144" height="144"/>
+            <path d="M78 78L222 222M222 78L78 222M150 78L222 150 150 222 78 150Z"/>
+          </g>
+          <circle cx="150" cy="150" r="16" fill="#0a3a29" stroke="#e7cf8b" stroke-width="1.4"/>
+          <text x="150" y="157" text-anchor="middle" font-size="19" fill="#f2e2ad" font-family="serif">ॐ</text>
+          <g font-family="Playfair Display,serif" font-size="11" fill="#e7cf8b" text-anchor="middle">
+            <text x="150" y="118">1</text><text x="114" y="96">2</text><text x="96" y="118">3</text><text x="118" y="154">4</text><text x="96" y="190">5</text><text x="114" y="212">6</text><text x="150" y="190">7</text><text x="186" y="212">8</text><text x="204" y="190">9</text><text x="184" y="154">10</text><text x="204" y="118">11</text><text x="186" y="96">12</text>
+          </g>
+          <circle cx="62" cy="62" r="7" fill="#5fc6d6"/><circle cx="238" cy="62" r="7" fill="#a35bd8"/><circle cx="62" cy="238" r="7" fill="#e3a72c"/><circle cx="238" cy="238" r="7" fill="#c8243a"/>
+        </svg>
+        <div class="nm">ASTRO DISHA</div>
+        <div class="tg">Stars · Stones · Guidance</div>
+      </div></div>
+    </div>
+  </section>
+
+  <section id="horoscope">
+    <div class="wrap">
+      <p class="eyebrow" id="today"></p>
+      <h2>Your day, by moon sign</h2>
+      <p class="lead">Pick your rashi for a short reading, lucky colour and a good time of day.</p>
+      <div class="rule"></div>
+      <div class="rashis" id="rashis" role="tablist" aria-label="Moon signs"></div>
+      <div class="reading" id="reading" aria-live="polite"></div>
+      <div class="center"><button class="btn btn-line" data-soon="Full reading">Full reading with love, career, money and health</button></div>
+    </div>
+  </section>
+
+  <section class="band" id="c-trees">
+    <div class="wrap">
+      <div class="crow"><div><p class="eyebrow">Gem trees</p><h2>Gem trees for every corner</h2></div>
+        <div class="ctl"><button class="carr" data-cprev="c-trees" aria-label="Previous gem trees">&#8249;</button><button class="carr" data-cnext="c-trees" aria-label="Next gem trees">&#8250;</button><button class="btn btn-line" data-shopcat="Gem trees">View all</button></div></div>
+      <p class="lead">Handmade trees of tiny stone chips on twisted branches, in four colours.</p>
+      <div class="rule"></div>
+      <div class="ctrack" data-ccat="Gem trees" tabindex="0" aria-label="Gem trees"></div>
+    </div>
+  </section>
+
+  <section id="c-bracelets">
+    <div class="wrap">
+      <div class="crow"><div><p class="eyebrow">Bracelets</p><h2>Beaded bracelets</h2></div>
+        <div class="ctl"><button class="carr" data-cprev="c-bracelets" aria-label="Previous bracelets">&#8249;</button><button class="carr" data-cnext="c-bracelets" aria-label="Next bracelets">&#8250;</button><button class="btn btn-line" data-shopcat="Bracelets">View all</button></div></div>
+      <p class="lead">Everyday bead bracelets, from rudraksha to angel charms. Slide to see them all.</p>
+      <div class="rule"></div>
+      <div class="ctrack" data-ccat="Bracelets" tabindex="0" aria-label="Bracelets"></div>
+    </div>
+  </section>
+
+  <section class="band" id="c-boxes">
+    <div class="wrap">
+      <div class="crow"><div><p class="eyebrow">Chakra boxes</p><h2>Seven chakra stone boxes</h2></div>
+        <div class="ctl"><button class="carr" data-cprev="c-boxes" aria-label="Previous chakra boxes">&#8249;</button><button class="carr" data-cnext="c-boxes" aria-label="Next chakra boxes">&#8250;</button><button class="btn btn-line" data-shopcat="Chakra boxes">View all</button></div></div>
+      <p class="lead">Two carved wooden boxes, each holding all seven chakra stones.</p>
+      <div class="rule"></div>
+      <div class="ctrack" data-ccat="Chakra boxes" tabindex="0" aria-label="Chakra boxes"></div>
+    </div>
+  </section>
+
+  <section id="c-earrings">
+    <div class="wrap">
+      <div class="crow"><div><p class="eyebrow">Earrings</p><h2>Earrings</h2></div>
+        <div class="ctl"><button class="carr" data-cprev="c-earrings" aria-label="Previous earrings">&#8249;</button><button class="carr" data-cnext="c-earrings" aria-label="Next earrings">&#8250;</button><button class="btn btn-line" data-shopcat="Earrings">View all</button></div></div>
+      <p class="lead">Drop earrings made to match our bracelets.</p>
+      <div class="rule"></div>
+      <div class="ctrack" data-ccat="Earrings" tabindex="0" aria-label="Earrings"></div>
+    </div>
+  </section>
+
+  <section class="band" id="services">
+    <div class="wrap">
+      <p class="eyebrow">What we offer</p>
+      <h2>Everything in one calm place</h2>
+      <div class="rule"></div>
+      <div class="svc" id="svc"></div>
+    </div>
+  </section>
+
+  <section id="favs">
+    <div class="wrap">
+      <p class="eyebrow">From the shop</p>
+      <h2>Hand-picked favourites</h2>
+      <p class="lead">Rich colour, good weight in the hand, and a short note on how each piece is traditionally used.</p>
+      <div class="rule"></div>
+      <div class="pgrid" id="favGrid"></div>
+      <p class="note">Prices shown are sample prices for this preview.</p>
+      <div class="center"><button class="btn btn-line" data-go="shop">See the full collection</button></div>
+    </div>
+  </section>
+
+  <section class="band" id="gallery">
+    <div class="wrap">
+      <p class="eyebrow">Photo gallery</p>
+      <h2>Every piece, from every angle</h2>
+      <p class="lead">All of our product photos in one place. Pick a type to narrow it down, and tap a photo to open that piece.</p>
+      <div class="rule"></div>
+      <div class="chips" id="gchips" style="justify-content:center;margin-bottom:24px"></div>
+      <div class="grid4" id="gal"></div>
+      <div class="center"><button class="btn btn-line" id="allGal" aria-expanded="false">See all photos</button></div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <p class="eyebrow">Seven chakras</p>
+      <h2>Balance, root to crown</h2>
+      <p class="lead">Each energy centre has its own stone. Start with the one you feel least steady in.</p>
+      <div class="rule"></div>
+      <div class="chakras" id="chakras"></div>
+      <div class="cnote" id="cnote"></div>
+    </div>
+  </section>
+
+  <section id="live">
+    <div class="wrap">
+      <p class="eyebrow">Coming up live</p>
+      <h2>Learn with an astrologer, live</h2>
+      <div class="rule"></div>
+      <div class="sess" id="sess"></div>
+      <div class="center"><button class="btn btn-line" data-soon="All sessions and 1:1 calls">All sessions and 1:1 calls</button></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>Three simple steps</h2>
+        <div class="rule"></div>
+        <ol class="steps">
+          <li><div><b>Choose</b><span>A reading, a pooja or a piece from the shop.</span></div></li>
+          <li><div><b>Share your details</b><span>Birth date, time and place for readings. Address for orders.</span></div></li>
+          <li><div><b>Get your guidance</b><span>Join the call, welcome the pandit, or unwrap your order.</span></div></li>
+        </ol>
+      </div>
+      <div>
+        <p class="eyebrow">Questions</p>
+        <h2>Good to know</h2>
+        <div class="rule"></div>
+        <div id="faq"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark cta">
+    <div class="wrap">
+      <h2>Not sure where to begin?</h2>
+      <p>Tell our team what is on your mind. We will point you to the right reading.</p>
+      <button class="btn btn-gold" data-soon="Customer care chat">Chat with customer care</button>
+    </div>
+  </section>
+</main>
+
+<main id="shop" hidden>
+  <section class="phead dark">
+    <div class="wrap">
+      <p class="eyebrow">The shop</p>
+      <h1 style="font-size:clamp(36px,5vw,56px)">Gem trees, bracelets, earrings and chakra boxes</h1>
+      <p class="lead" style="color:#d5ded6">Every piece is checked by hand before it leaves us. Tap any item for more photos and how it is used.</p>
+    </div>
+  </section>
+  <section style="padding-top:40px">
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="chips" id="chips"></div>
+        <label>Sort <select id="sort"><option value="feat">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></label>
+      </div>
+      <div class="pgrid" id="shopGrid"></div>
+      <p class="note">Prices shown are sample prices for this preview.</p>
+    </div>
+  </section>
+</main>
+
+<main id="product" hidden></main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <button class="logo" data-go="home"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#0d4a35" stroke="#c9a54a" stroke-width="1.4"/><rect x="14" y="14" width="20" height="20" fill="none" stroke="#e7cf8b" stroke-width="1.1"/><path d="M14 14L34 34M34 14L14 34M24 14L34 24 24 34 14 24Z" fill="none" stroke="#e7cf8b" stroke-width=".9"/></svg><span><b>ASTRO DISHA</b><small>Stars · Stones · Guidance</small></span></button>
+        <p style="max-width:36ch;margin-top:18px">Vedic and KP astrology, numerology, pandit booking and hand-picked crystals. One calm place for guidance.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><button data-sec="horoscope">Horoscope</button></li>
+        <li><button data-soon="Numerology">Numerology</button></li>
+        <li><button data-soon="Astrology">Astrology</button></li>
+        <li><button data-sec="live">Live sessions</button></li>
+        <li><button data-soon="Book a pandit">Book a pandit</button></li>
+        <li><button data-go="shop">Shop</button></li>
+        <li><button data-soon="Matchmaking">Matchmaking</button></li>
+        <li><button data-sec="services">Services</button></li>
+      </ul></div>
+      <div><h4>Help</h4><ul>
+        <li><button data-soon="Customer care chat">Customer care chat</button></li>
+        <li><button id="footCart">Cart</button></li>
+        <li><button data-soon="Privacy">Privacy</button></li>
+        <li><button data-soon="Terms of use">Terms of use</button></li>
+        <li><button data-soon="Shipping">Shipping</button></li>
+        <li><button data-soon="Returns and refunds">Returns and refunds</button></li>
+        <li><button data-soon="Cancellation">Cancellation (sessions and poojas)</button></li>
+        <li><button data-soon="Disclaimer">Disclaimer</button></li>
+      </ul></div>
+    </div>
+    <div class="disc">
+      <p>Astrology and crystals are traditional practices and offered as guidance, not guarantees. They do not replace medical, legal or financial advice.</p>
+      <p>Preview build: products, prices, astrologers and schedules are sample content, and payments and live chat are not connected yet.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart" aria-hidden="true">
+  <div class="dh"><h2>Your cart</h2><button class="x" id="closeCart" aria-label="Close cart">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="df" id="df"></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const P=[
+ {id:'chakra-box-engraved',cat:'Chakra boxes',badge:'Bestseller',name:'Seven chakra stone box, engraved lid',sub:'Seven stones, Om and chakra lid',price:1499,mrp:1899,
+  imgs:['eng-lid','eng-open','eng-tray','eng-pair','eng-table','eng-table-closed','eng-light','eng-closed-light','eng-x1','eng-x2','eng-x3','eng-x4','eng-x5','eng-x6','eng-x7','eng-x8'],
+  desc:'A square wooden keepsake box. The lid is engraved with the seven chakra symbols around a central Om, inside a scrolled floral border. Lift it off and seven polished oval stones sit in their own cut-outs, each marked with its chakra symbol in gold.',
+  box:['Wooden box with engraved lift-off lid','Seven polished oval stones, one for each chakra','Gold chakra symbol on every stone'],
+  use:'Keep it on your altar, desk or bedside table. During meditation, hold the stone for the chakra you want to work with, then return it to its place.'},
+ {id:'gem-tree-gold',cat:'Gem trees',badge:'Bestseller',name:'Golden gem tree',sub:'Golden yellow stone chips',price:999,mrp:1299,
+  imgs:['tree-gold1','tree-gold2','tree-gold3','tree-gold4','tree-gold5','tree-gold6'],
+  desc:'A handmade gem tree with warm golden yellow stone chips. Tiny polished stone chips are wired one by one onto twisted brown branches, then set on a round wooden base topped with more chips. It stands neatly on a desk, shelf or altar.',
+  box:['One handmade gem tree on a wooden base'],
+  use:'Place it where you sit to work or meditate, or by the entrance of your home. Dust it gently with a soft dry brush.'},
+ {id:'bracelet-red-angel',cat:'Bracelets',badge:'Bestseller',name:'Red bead bracelet with angel charm',sub:'Buddha bead and silver angel',price:599,mrp:799,
+  imgs:['br-red1','br-red2','br-red3','br-red4','br-red5','br-red6','br-red7','br-red8','br-red9','br-red10','br-red11'],
+  desc:'Round, polished deep red beads with a silver Buddha head bead. A little silver-winged angel charm hangs from it, with a red bead for its body.',
+  box:['One beaded bracelet with Buddha bead and angel charm'],
+  use:'Wear it on your left or right wrist every day. Take it off before bathing or swimming, and roll it on rather than stretching it.'},
+ {id:'chakra-box-meditation',cat:'Chakra boxes',badge:'New',name:'Seven chakra stone box, meditation lid',sub:'Carved meditating figure lid',price:1699,mrp:2199,
+  imgs:['med-lid','med-open','med-table','med-table-open','med-x1','med-x2','med-x3','med-x4'],
+  desc:'The same seven chakra stones, in a box with a raised, layered lid. A seated figure in meditation has the chakra points marked down the spine, framed by carved scrollwork panels on each side.',
+  box:['Wooden box with layered, carved lift-off lid','Seven polished oval stones, one for each chakra','Gold chakra symbol on every stone'],
+  use:'A calm piece to leave out on show. Open it before meditation or yoga and keep the stone you are focusing on close by.'},
+ {id:'gem-tree-rose',cat:'Gem trees',badge:'Popular',name:'Rose gem tree',sub:'Soft pink stone chips',price:999,mrp:1299,
+  imgs:['tree-rose1','tree-rose2','tree-rose3','tree-rose4','tree-rose5','tree-rose6'],
+  desc:'A handmade gem tree with soft rose pink stone chips. Tiny polished stone chips are wired one by one onto twisted brown branches, then set on a round wooden base topped with more chips. It stands neatly on a desk, shelf or altar.',
+  box:['One handmade gem tree on a wooden base'],
+  use:'Place it where you sit to work or meditate, or by the entrance of your home. Dust it gently with a soft dry brush.'},
+ {id:'bracelet-purple-clear',cat:'Bracelets',badge:'Popular',name:'Purple and clear bead bracelet',sub:'Purple, clear and white beads',price:499,mrp:699,
+  imgs:['br-purple1','br-purple2','br-purple3','br-purple4','br-purple5'],
+  desc:'Faceted purple beads set between clear and milky white round beads, for a light, bright look that goes with everyday wear.',
+  box:['One beaded bracelet'],
+  use:'Wear it on your left or right wrist every day. Take it off before bathing or swimming, and roll it on rather than stretching it.'},
+ {id:'herbal-smudge-stick',cat:'Cleansing',badge:'Popular',name:'Hand-tied herbal smudge stick',sub:'Dried herbs, cotton-tied',price:349,mrp:449,
+  imgs:['smudge-stand','smudge-hand','smudge-lit'],
+  desc:'A thick bundle of dried herbs, tied by hand with white cotton thread. It fits comfortably in one hand and smoulders slowly with a soft, earthy smoke.',
+  box:['One herbal smudge stick, about a palm in length'],
+  use:'Light the tip, let the flame go out, and let it smoulder over a heat-safe bowl as you move through the room. Never leave it burning unattended.'},
+ {id:'gem-tree-clear',cat:'Gem trees',badge:'',name:'Clear crystal gem tree',sub:'Clear and white stone chips',price:999,mrp:1299,
+  imgs:['tree-clear1','tree-clear2','tree-clear3','tree-clear4','tree-clear5','tree-clear6'],
+  desc:'A handmade gem tree with clear and milky white stone chips. Tiny polished stone chips are wired one by one onto twisted brown branches, then set on a round wooden base topped with more chips. It stands neatly on a desk, shelf or altar.',
+  box:['One handmade gem tree on a wooden base'],
+  use:'Place it where you sit to work or meditate, or by the entrance of your home. Dust it gently with a soft dry brush.'},
+ {id:'bracelet-green-clear',cat:'Bracelets',badge:'',name:'Green and clear bead bracelet',sub:'Soft green and clear beads',price:499,mrp:699,
+  imgs:['br-green1','br-green2','br-green3','br-green4','br-green5'],
+  desc:'Soft green round beads alternating with clear faceted beads. Fresh and simple, easy to wear alone or stacked.',
+  box:['One beaded bracelet'],
+  use:'Wear it on your left or right wrist every day. Take it off before bathing or swimming, and roll it on rather than stretching it.'},
+ {id:'chakra-smudge-set',cat:'Gift sets',badge:'Gift pick',name:'Chakra box and smudge stick set',sub:'Balance and cleansing, together',price:1699,mrp:2348,
+  imgs:['set-combo','eng-open','eng-tray','eng-table','smudge-lit','smudge-hand'],
+  desc:'Our engraved seven chakra stone box together with a hand-tied herbal smudge stick. A thoughtful gift for a housewarming, a new start or someone who is beginning a meditation practice.',
+  box:['Seven chakra stone box with engraved lid','Seven polished oval chakra stones','One hand-tied herbal smudge stick'],
+  use:'Smudge the room first, then sit with the chakra stones for a short meditation. Keep the box on show between uses.'},
+ {id:'gem-tree-green',cat:'Gem trees',badge:'New',name:'Green gem tree',sub:'Deep green stone chips',price:1099,mrp:1399,
+  imgs:['tree-green1','tree-green2'],
+  desc:'A handmade gem tree with deep green stone chips. Tiny polished stone chips are wired one by one onto twisted brown branches, then set on a round wooden base topped with more chips. It stands neatly on a desk, shelf or altar.',
+  box:['One handmade gem tree on a wooden base'],
+  use:'Place it where you sit to work or meditate, or by the entrance of your home. Dust it gently with a soft dry brush.'},
+ {id:'bracelet-white-angel',cat:'Bracelets',badge:'New',name:'White bead bracelet with angel charm',sub:'Grey-veined beads, silver angel',price:599,mrp:799,
+  imgs:['br-white1','br-white2','br-white3','br-white4'],
+  desc:'White beads with soft grey veins, a silver Buddha head bead and a silver-winged angel charm.',
+  box:['One beaded bracelet with Buddha bead and angel charm'],
+  use:'Wear it on your left or right wrist every day. Take it off before bathing or swimming, and roll it on rather than stretching it.'},
+ {id:'bracelet-rudraksha',cat:'Bracelets',badge:'',name:'Rudraksha and clear bead bracelet',sub:'Rudraksha with clear beads',price:549,mrp:749,
+  imgs:['br-rudra1','br-rudra2','br-rudra3'],
+  desc:'Natural rudraksha beads spaced with clear round beads, a classic mix for daily prayer and meditation.',
+  box:['One beaded bracelet'],
+  use:'Wear it on your left or right wrist every day. Take it off before bathing or swimming, and roll it on rather than stretching it.'},
+ {id:'bracelet-pink',cat:'Bracelets',badge:'',name:'Pink bead bracelet',sub:'Pink and brown patterned beads',price:499,mrp:699,
+  imgs:['br-pink1','br-pink2'],
+  desc:'Round pink beads with natural brown patterns, each one a little different from the next.',
+  box:['One beaded bracelet'],
+  use:'Wear it on your left or right wrist every day. Take it off before bathing or swimming, and roll it on rather than stretching it.'},
+ {id:'bracelet-blue',cat:'Bracelets',badge:'New',name:'Blue double strand bracelet',sub:'Two strands of deep blue beads',price:699,mrp:899,
+  imgs:['br-blue1','br-blue2'],
+  desc:'Two strands of deep blue beads with light streaks running through them. Wear both together for a fuller look.',
+  box:['Two beaded strands'],
+  use:'Wear it on your left or right wrist every day. Take it off before bathing or swimming, and roll it on rather than stretching it.'},
+ {id:'earrings-red-drop',cat:'Earrings',badge:'New',name:'Red bead drop earrings',sub:'Two red beads on silver hooks',price:399,mrp:549,
+  imgs:['ear-red1','ear-red2','ear-red3','br-red9','br-red10','br-red11'],
+  desc:'Light drop earrings with two round, polished deep red beads hanging from silver hooks. They match our red bead bracelet with angel charm.',
+  box:['One pair of drop earrings'],
+  use:'Wear them every day or pair them with the red bead bracelet for a matching look. Keep them dry and store them in a soft pouch.'}
+];
+const R=[
+ ['Mesha','Aries','Mars','Slow down and listen. An elder’s advice carries more weight than it first seems.','Pearl white',7,'9:30 am to 10:20 am'],
+ ['Vrishabha','Taurus','Venus','A small purchase you have been putting off is worth making today.','Leaf green',6,'11:00 am to 12:00 pm'],
+ ['Mithuna','Gemini','Mercury','Say the thing you rehearsed. The other person is ready to hear it.','Saffron',5,'2:15 pm to 3:00 pm'],
+ ['Karka','Cancer','Moon','Home needs you this evening. A short call to family settles a worry.','Silver grey',2,'7:00 pm to 8:00 pm'],
+ ['Simha','Leo','Sun','Lead quietly. Credit will find you without asking for it.','Gold',1,'10:30 am to 11:15 am'],
+ ['Kanya','Virgo','Mercury','Finish one task fully before starting the next. It saves your afternoon.','Olive',5,'8:30 am to 9:30 am'],
+ ['Tula','Libra','Venus','A balanced reply helps two friends who are not speaking.','Rose pink',6,'4:00 pm to 5:00 pm'],
+ ['Vrishchika','Scorpio','Mars','Keep plans to yourself until they are settled.','Maroon',9,'6:00 pm to 6:45 pm'],
+ ['Dhanu','Sagittarius','Jupiter','Good day to begin study or plan a pilgrimage.','Turmeric yellow',3,'7:30 am to 8:30 am'],
+ ['Makara','Capricorn','Saturn','Steady work pays. Avoid lending money today.','Navy',8,'1:00 pm to 2:00 pm'],
+ ['Kumbha','Aquarius','Saturn','An idea shared in a group gets taken up. Write it down first.','Sky blue',4,'3:30 pm to 4:15 pm'],
+ ['Meena','Pisces','Jupiter','Rest is productive today. A short meditation clears a cloudy mind.','Sea green',3,'5:30 am to 6:30 am']];
+const SV=[['Daily horoscope','All twelve rashis, refreshed every day','#8e5bd0','horoscope'],['Numerology','Mulank, Bhagyank and name number','#e6a33a'],['Vedic and KP astrology','Timing, dasha and remedies','#1e9a63'],['Live sessions','Join an astrologer live, or book 1:1','#c4283f','live'],['Book a pandit','Griha pravesh, poojas, dosha shanti','#e5822c'],['Matchmaking','Kundli milan with 36 gunas','#e58cad'],['Life guidance','Money, marriage, career, child naming','#2aa7a6'],['Crystal shop','Crystals, chakra boxes, smudge sticks','#3b4fb8','shop']];
+const CH=[['Root','Muladhara','Safety, stability','#c8243a'],['Sacral','Svadhisthana','Creativity, joy','#e5822c'],['Solar plexus','Manipura','Purpose, confidence','#e4c22c'],['Heart','Anahata','Love, compassion','#2aa25e'],['Throat','Vishuddha','Voice, truth','#3c8be0'],['Third eye','Ajna','Insight, focus','#5a48c6'],['Crown','Sahasrara','Awareness, peace','#a35bd8']];
+const SE=[[1,'Weekly rashifal, all twelve signs','7:30 pm IST · 45 min · with Acharya Devendra'],[2,'Numerology Q and A: your Mulank and Bhagyank','8:00 pm IST · 40 min · with Dr Kavya Iyer'],[4,'Vastu for a new home','6:30 pm IST · 50 min · with Pandit Raghav Joshi']];
+const FQ=[['How do I book a consultation?','Choose Live sessions or Services, pick a time that suits you and share your birth details. You get a confirmation with the call link.'],['What do I need for a kundli reading?','Your date of birth, the exact time if you know it, and the town or city where you were born.'],['Are the stones natural?','Every stone is checked by hand before it is packed. Each product page says what is in the box.'],['Can a pandit come to my home?','Yes, in the cities we cover. You can also choose an online pooja by video call.'],['Do you guarantee results?','No. Readings, poojas and crystals are traditional practices offered for guidance. They are not a promise of any outcome.']];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+const off=p=>Math.round((1-p.price/p.mrp)*100);
+const img=(n,sq)=>`img/${n}${sq?'-sq':''}.jpg`;
+const byId=id=>P.find(p=>p.id===id);
+
+let cart={};
+try{cart=JSON.parse(localStorage.getItem('astro-cart')||'{}')||{}}catch(e){cart={}}
+for(const k in cart)if(!byId(k)||!(cart[k]>0))delete cart[k];
+const save=()=>{try{localStorage.setItem('astro-cart',JSON.stringify(cart))}catch(e){}};
+
+let tt;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)};
+
+const card=(p,n,si)=>`<article class="card">
+  <button class="media" data-p="${p.id}" data-slide="${si||0}" aria-label="View ${p.name}"><img src="${img(n||p.imgs[0],1)}" alt="${p.name}" loading="lazy">${p.badge?`<span class="badge">${p.badge}</span>`:''}</button>
+  <div class="body"><span class="cat">${p.cat}</span><h3><button data-p="${p.id}">${p.name}</button></h3><span class="sub">${p.sub}</span>
+  <div class="price"><b>${inr(p.price)}</b><s>${inr(p.mrp)}</s><em>${off(p)}% off</em></div>
+  <button class="btn btn-gold" data-add="${p.id}">Add to cart</button></div></article>`;
+
+/* home */
+const d=new Date();
+$('#today').textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+let rs=0;
+const drawR=()=>{
+  $('#rashis').innerHTML=R.map((r,i)=>`<button class="rashi${i===rs?' on':''}" role="tab" aria-selected="${i===rs}" data-r="${i}"><i>${i+1}</i><b>${r[0]}</b><span>${r[1]}</span></button>`).join('');
+  const r=R[rs];
+  $('#reading').innerHTML=`<h3>${r[0]}</h3><div class="rl">${r[1]} · ruled by ${r[2]}</div><p class="q">${r[3]}</p><div class="facts"><div>Lucky colour<b>${r[4]}</b></div><div>Lucky number<b>${r[5]}</b></div><div>Good time<b>${r[6]}</b></div></div>`;
+};
+drawR();
+$('#rashis').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){rs=+b.dataset.r;drawR()}});
+
+let pend=0;
+const GC=['All','Gem trees','Bracelets','Earrings','Chakra boxes','Cleansing'];let gcat='All',allG=false;
+const GAL=P.filter(p=>p.cat!=='Gift sets').flatMap(p=>p.imgs.map((n,i)=>[n,p,i])).filter((g,i,a)=>a.findIndex(x=>x[0]===g[0])===i);
+const drawG=()=>{const list=GAL.filter(g=>gcat==='All'||g[1].cat===gcat);
+ $('#gchips').innerHTML=GC.map(c=>`<button class="${c===gcat?'on':''}" data-gc="${c}" aria-pressed="${c===gcat}">${c}</button>`).join('');
+ $('#gal').innerHTML=list.map((g,i)=>`<button class="ptile" data-p="${g[1].id}" data-slide="${g[2]}" ${!allG&&i>7?'hidden':''}><span class="pc"><img src="${img(g[0],1)}" alt="${g[1].name}, photo ${g[2]+1}" loading="lazy"></span><span class="cap">${g[1].name}</span></button>`).join('');
+ const b=$('#allGal');b.hidden=list.length<=8;b.textContent=allG?'Show fewer':`See all ${list.length} photos`;b.setAttribute('aria-expanded',allG)};
+drawG();
+$('#gchips').addEventListener('click',e=>{const b=e.target.closest('[data-gc]');if(b){gcat=b.dataset.gc;allG=false;drawG()}});
+$('#allGal').onclick=()=>{allG=!allG;drawG();if(!allG)$('#gallery').scrollIntoView()};
+$('#svc').innerHTML=SV.map(s=>`<button ${s[3]==='shop'?'data-go="shop"':s[3]?`data-sec="${s[3]}"`:`data-soon="${s[0]}"`}><span class="orb" style="background:${s[2]}"></span><b>${s[0]}</b><small>${s[1]}</small><em>OPEN</em></button>`).join('');
+$$('.ctrack').forEach(t=>{const ps=P.filter(p=>p.cat===t.dataset.ccat);
+ const ex=ps.length>=8?[]:ps.flatMap(p=>p.imgs.slice(1).map((n,i)=>card(p,n,i+1))).slice(0,8-ps.length);
+ t.innerHTML=ps.map(p=>card(p)).concat(ex).join('');
+ const sec=t.closest('section').id,pv=$(`[data-cprev="${sec}"]`),nx=$(`[data-cnext="${sec}"]`);
+ const upd=()=>{pv.disabled=t.scrollLeft<=4;nx.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4};
+ pv.onclick=()=>t.scrollBy({left:-t.clientWidth,behavior:'smooth'});nx.onclick=()=>t.scrollBy({left:t.clientWidth,behavior:'smooth'});
+ t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,60)});
+$('#favGrid').innerHTML=['gem-tree-gold','bracelet-red-angel','chakra-box-engraved','herbal-smudge-stick'].map(id=>card(byId(id))).join('');
+
+let ck=-1;
+const drawC=()=>{
+  $('#chakras').innerHTML=CH.map((c,i)=>`<button class="${i===ck?'on':''}" data-c="${i}" aria-pressed="${i===ck}"><span class="orb" style="background:${c[3]}"></span><b>${c[0]}</b><i>${c[1]}</i><small>${c[2]}</small></button>`).join('');
+  const c=CH[ck];
+  $('#cnote').innerHTML=c?`<p><b style="color:var(--gold2)">${c[0]} chakra (${c[1]}).</b> Its stone is one of the seven inside both of our chakra stone boxes, marked with the ${c[0].toLowerCase()} symbol in gold.</p><button class="btn btn-gold" data-p="chakra-box-engraved">See the chakra boxes</button>`
+   :`<p>Tap a chakra to see where its stone is in the shop. Both chakra stone boxes hold all seven.</p><button class="btn btn-line" data-go="shop">Shop chakra boxes</button>`;
+};
+drawC();
+$('#chakras').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){ck=+b.dataset.c===ck?-1:+b.dataset.c;drawC()}});
+
+const rem=new Set();
+const drawS=()=>{$('#sess').innerHTML=SE.map((s,i)=>{const dt=new Date(d.getFullYear(),d.getMonth(),d.getDate()+s[0]);const on=rem.has(i);
+  return`<div><span class="date"><span><b>${dt.getDate()}</b><small>${dt.toLocaleDateString('en-IN',{month:'short'})}</small></span></span><span class="t"><b>${s[1]}</b><small>${dt.toLocaleDateString('en-IN',{weekday:'long'})}, ${s[2]}</small></span><button class="btn ${on?'btn-line':'btn-gold'}" data-rem="${i}" aria-pressed="${on}">${on?'Reminder set':'Remind me'}</button></div>`}).join('')};
+drawS();
+$('#sess').addEventListener('click',e=>{const b=e.target.closest('[data-rem]');if(!b)return;const i=+b.dataset.rem;rem.has(i)?rem.delete(i):rem.add(i);drawS();toast(rem.has(i)?'Reminder saved on this page (preview only).':'Reminder removed.')});
+
+$('#faq').innerHTML=FQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+/* shop */
+const CATS=['All','Gem trees','Bracelets','Earrings','Chakra boxes','Cleansing','Gift sets'];let cat='All';
+const drawShop=()=>{
+  $('#chips').innerHTML=CATS.map(c=>`<button class="${c===cat?'on':''}" data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+  let list=P.filter(p=>cat==='All'||p.cat===cat);const s=$('#sort').value;
+  if(s==='low')list=[...list].sort((a,b)=>a.price-b.price);if(s==='high')list=[...list].sort((a,b)=>b.price-a.price);
+  $('#shopGrid').innerHTML=list.map(p=>card(p)).join('');
+};
+drawShop();
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){cat=b.dataset.cat;drawShop()}});
+$('#sort').addEventListener('change',drawShop);
+
+/* product */
+let pq=1;
+const drawProduct=p=>{
+  pq=1;
+  const rel=P.filter(x=>x.id!==p.id);
+  $('#product').innerHTML=`<div class="wrap"><p class="crumb"><button data-go="home">Home</button> / <button data-go="shop">Shop</button> / ${p.name}</p>
+  <div class="pd"><div class="gal"><div class="slides" id="slides">${p.imgs.map((n,i)=>`<img src="${img(n)}" alt="${p.name}, photo ${i+1} of ${p.imgs.length}" ${i?'loading="lazy"':''}>`).join('')}</div>
+   <button class="gnav l" id="gp" aria-label="Previous photo">‹</button><button class="gnav r" id="gn" aria-label="Next photo">›</button>
+   <div class="thumbs" id="thumbs">${p.imgs.map((n,i)=>`<button data-t="${i}" class="${i?'':'on'}" aria-label="Show photo ${i+1}"><img src="${img(n,1)}" alt="" loading="lazy"></button>`).join('')}</div></div>
+  <div class="info"><p class="eyebrow">${p.cat}</p><h1>${p.name}</h1><p class="sub">${p.sub}</p>
+   <div class="price"><b>${inr(p.price)}</b><s>${inr(p.mrp)}</s><em>${off(p)}% off</em></div>
+   <div class="buy"><div class="qty"><button id="qm" aria-label="Fewer">−</button><span id="qv">1</span><button id="qp" aria-label="More">+</button></div><button class="btn btn-gold" id="padd">Add to cart</button></div>
+   <p class="note" style="margin:-10px 0 18px">Sample price for this preview.</p>
+   <p class="desc">${p.desc}</p>
+   <div class="perks"><div><b>Hand-checked</b>before packing</div><div><b>Free shipping</b>above ₹999</div><div><b>Gift ready</b>wrapped with care</div></div>
+   <details open><summary>What is in the box</summary><ul>${p.box.map(b=>`<li>${b}</li>`).join('')}</ul><p></p></details>
+   <details><summary>How it is used</summary><p>${p.use}</p></details>
+  </div></div></div>
+  <section class="band"><div class="wrap"><p class="eyebrow">Pairs well with</p><h2>You may also like</h2><div class="rule"></div><div class="pgrid">${rel.map(p=>card(p)).join('')}</div></div></section>`;
+  const sl=$('#slides'),th=$$('#thumbs button');
+  const go=i=>{i=(i+p.imgs.length)%p.imgs.length;sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'})};
+  const cur=()=>Math.round(sl.scrollLeft/sl.clientWidth);
+  sl.addEventListener('scroll',()=>{const c=cur();th.forEach((b,i)=>b.classList.toggle('on',i===c))},{passive:true});
+  $('#gp').onclick=()=>go(cur()-1);$('#gn').onclick=()=>go(cur()+1);
+  th.forEach(b=>b.onclick=()=>go(+b.dataset.t));
+  if(pend>0){const k=pend;pend=0;requestAnimationFrame(()=>{sl.scrollLeft=k*sl.clientWidth})}
+  sl.tabIndex=0;sl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur()-1);if(e.key==='ArrowRight')go(cur()+1)});
+  $('#qm').onclick=()=>{pq=Math.max(1,pq-1);$('#qv').textContent=pq};
+  $('#qp').onclick=()=>{pq=Math.min(10,pq+1);$('#qv').textContent=pq};
+  $('#padd').onclick=()=>add(p.id,pq);
+};
+
+/* routing: #shop, #p-<id>, else home */
+const show=()=>{
+  const h=location.hash.slice(1);let v='home';
+  if(h==='shop')v='shop';else if(h.startsWith('p-')&&byId(h.slice(2))){v='product';drawProduct(byId(h.slice(2)))}
+  ['home','shop','product'].forEach(x=>$('#'+x).hidden=x!==v);
+  $$('.links button').forEach(b=>b.classList.toggle('on',(b.dataset.go==='shop'&&v!=='home')||(b.dataset.go==='home'&&v==='home')));
+  if(v==='product')document.title=byId(h.slice(2)).name+' · Astro Disha';else document.title=v==='shop'?'Shop · Astro Disha':'Astro Disha';
+};
+const nav=h=>{if(location.hash.slice(1)===h)show();else location.hash=h;window.scrollTo(0,0)};
+addEventListener('hashchange',()=>{show();if(!location.hash.slice(1).startsWith('p-')&&location.hash.slice(1)!=='shop')return;window.scrollTo(0,0)});
+show();
+
+/* cart */
+const total=()=>Object.entries(cart).reduce((s,[k,q])=>s+byId(k).price*q,0);
+const drawCart=()=>{
+  const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#count').textContent=n;
+  const ks=Object.keys(cart);
+  if(!ks.length){$('#items').innerHTML=`<div class="empty"><p>Your cart is empty.</p><button class="btn btn-line" data-go="shop">Browse the shop</button></div>`;$('#df').hidden=true;return}
+  $('#df').hidden=false;
+  $('#items').innerHTML=ks.map(k=>{const p=byId(k);return`<div class="it"><img src="${img(p.imgs[0],1)}" alt=""><div><b>${p.name}</b><span class="sub" style="font-size:13px;color:var(--mute)">${inr(p.price)} each</span><div class="row"><div class="qty"><button data-dec="${k}" aria-label="Fewer">−</button><span>${cart[k]}</span><button data-inc="${k}" aria-label="More">+</button></div><b style="font-family:var(--sans);font-size:15px">${inr(p.price*cart[k])}</b></div><button class="rm" data-rm="${k}">Remove</button></div></div>`}).join('');
+  const t=total(),left=999-t;
+  $('#df').innerHTML=`<p class="ship">${left>0?`Add ${inr(left)} more for free shipping.`:'You get free shipping on this order.'}</p><div class="bar"><i style="width:${Math.min(100,t/999*100)}%"></i></div>
+   <div class="tot"><span>Subtotal</span><span>${inr(t)}</span></div><button class="btn btn-gold" id="checkout">Checkout</button><p class="note" style="text-align:center">Preview only: payments are not connected.</p>`;
+};
+const openCart=()=>{$('#drawer').classList.add('open');$('#scrim').classList.add('open');$('#drawer').setAttribute('aria-hidden','false');$('#closeCart').focus()};
+const closeCart=()=>{$('#drawer').classList.remove('open');$('#scrim').classList.remove('open');$('#drawer').setAttribute('aria-hidden','true')};
+const add=(id,q=1)=>{cart[id]=Math.min(10,(cart[id]||0)+q);save();drawCart();toast(`Added to cart: ${byId(id).name}`)};
+drawCart();
+$('#cartBtn').onclick=openCart;$('#footCart').onclick=openCart;$('#closeCart').onclick=closeCart;$('#scrim').onclick=closeCart;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+$('#drawer').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.inc){cart[t.dataset.inc]=Math.min(10,cart[t.dataset.inc]+1)}
+  else if(t.dataset.dec){const k=t.dataset.dec;cart[k]--;if(cart[k]<1)delete cart[k]}
+  else if(t.dataset.rm){delete cart[t.dataset.rm]}
+  else if(t.id==='checkout'){toast('This is a preview, so checkout and payments are not connected yet.');return}
+  else return;
+  save();drawCart();
+});
+
+/* page-wide clicks */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-go],[data-sec],[data-soon],[data-p],[data-add],[data-shopcat]');if(!b)return;
+  $('#links').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
+  if(b.dataset.add){add(b.dataset.add);return}
+  if(b.closest('#drawer'))closeCart();
+  if(b.dataset.p){pend=+(b.dataset.slide||0);nav('p-'+b.dataset.p);return}
+  if(b.dataset.shopcat){cat=b.dataset.shopcat;drawShop();nav('shop');return}
+  if(b.dataset.go){nav(b.dataset.go==='home'?'':b.dataset.go);return}
+  if(b.dataset.sec){const go=()=>document.getElementById(b.dataset.sec).scrollIntoView();if($('#home').hidden){nav('');setTimeout(go,80)}else go();return}
+  if(b.dataset.soon)toast(`${b.dataset.soon} is coming soon in this preview.`);
+});
+$('#menu').onclick=()=>{const o=$('#links').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
+
+/* emblem petals */
+$('#petals').innerHTML=Array.from({length:12},(_,i)=>{const a=i*30*Math.PI/180,x=150+122*Math.sin(a),y=150-122*Math.cos(a);return`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="3.5" ry="7" transform="rotate(${i*30} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}).join('');
+}
+</script>
+</body>
+</html>
